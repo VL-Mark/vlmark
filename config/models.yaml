@@ -1,0 +1,20 @@
+models:
+   Qwen3-VL-2B-Thinking:
+    hf_id: "Qwen/Qwen3-VL-2B-Thinking"
+    type: "qwen3vl"
+    default_dtype: "float16"
+
+   Paligemma2-3B-PT-224:
+     hf_id: "google/paligemma2-3b-pt-224"
+     type: "paligemma2_3b"
+     default_dtype: "float16"
+
+   Ministral-3-14B-Reasoning-2512:
+     hf_id: "mistralai/Ministral-3-14B-Reasoning-2512"
+     type: "ministral3"
+     default_dtype: "float16"
+
+   Gemma-3-4b-it:
+     hf_id: "google/gemma-3-4b-it"
+     type: "gemma3"
+     default_dtype: "bfloat16"

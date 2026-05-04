@@ -1,0 +1,16 @@
+frameworks:
+  vllm:
+    type: python_api
+
+  llamacpp:
+    type: server
+    server_binary: "/home/nvidia/Downloads/llama.cpp/build/bin/llama-server"
+    port: 8090
+
+  vllm_container:
+    type: docker
+    default_image: "nvcr.io/nvidia/vllm:26.02-py3"
+    port: 8000
+    hf_cache: "/root/.cache/huggingface"
+    env:
+      VLLM_ATTENTION_BACKEND: "FLASHINFER"

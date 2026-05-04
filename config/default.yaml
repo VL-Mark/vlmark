@@ -1,0 +1,21 @@
+project:
+  name: "vlm-thor-bench"
+
+paths:
+  models: "./models"
+  data: "./data"
+  results: "./results"
+  vlmevalkit: "/home/nvidia/Downloads/evalkitupdate/VLMEvalKit"
+
+hardware:
+  device: "cuda"
+  device_id: 0
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "bench.log"
+
+output:
+  save_json: true
+  save_csv: true

@@ -1,0 +1,354 @@
+models:
+  blip-2:
+    enabled: true
+    model_name: "Salesforce/blip2-opt-2.7b"
+    family: "Salesforce/blip2"
+    prompt_format: "Question: {text} Answer:"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  deepseek_vl_v2:
+    enabled: true
+    model_name: "deepseek-ai/deepseek-vl2-tiny"
+    family: "deepseek-ai/deepseek-vl2"
+    prompt_format: "<|User|>: <image>\n{text}\n\n<|Assistant|>:"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+      hf_overrides:
+        architectures:
+          - "DeepseekVLV2ForCausalLM"
+
+  gemma3:
+    enabled: true
+    model_name: "google/gemma-3-4b-it"
+    family: "google/gemma-3"
+    prompt_format: "<bos><start_of_turn>user\n<start_of_image>{text}<end_of_turn>\n<start_of_turn>model\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  gemma3n:
+    enabled: false
+    model_name: "google/gemma-3n-E2B-it"
+    family: "google/gemma-3n"
+    prompt_format: "<start_of_turn>user\n<image_soft_token>{text}<end_of_turn>\n<start_of_turn>model\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  idefics3:
+    enabled: true
+    model_name: "HuggingFaceM4/Idefics3-8B-Llama3"
+    family: "HuggingFaceM4/Idefics3"
+    prompt_format: "<|begin_of_text|>User:<image>{text}<end_of_utterance>\nAssistant:"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  internvl_chat:
+    enabled: true
+    model_name: "OpenGVLab/InternVL3-2B"
+    family: "OpenGVLab/InternVL3"
+    chat_template_content: "<image>\n{text}"
+    image_token: "<image>"
+    stop_tokens: ["<|endoftext|>", "<|im_start|>", "<|im_end|>", "<|end|>"]
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  llama4:
+    enabled: false
+    model_name: "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+    family: "meta-llama/Llama-4-Scout"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  llava-next:
+    enabled: true
+    model_name: "llava-hf/llava-v1.6-mistral-7b-hf"
+    family: "llava-hf/llava-v1.6"
+    prompt_format: "[INST] <image>\n{text} [/INST]"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  llava-onevision:
+    enabled: true
+    model_name: "llava-hf/llava-onevision-qwen2-7b-ov-hf"
+    family: "llava-hf/llava-onevision"
+    prompt_format: "<|im_start|>user <image>\n{text}<|im_end|><|im_start|>assistant\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  minicpmv:
+    enabled: false
+    model_name: "openbmb/MiniCPM-V-2_6"
+    family: "openbmb/MiniCPM-V"
+    chat_template_content: "(<image>./</image>)\n{text}"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  mistral3:
+    enabled: false
+    model_name: "mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+    family: "mistralai/Mistral"
+    prompt_format: "<s>[INST]{text}\n[IMG][/INST]"
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+      limit_mm_per_prompt:
+        image: 1
+      ignore_patterns:
+        - "consolidated.safetensors"
+
+  molmo2:
+    enabled: true
+    model_name: "allenai/Molmo2-8B"
+    family: "allenai/Molmo2"
+    prompt_format: "<|image|><|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+      max_model_len: 8192
+      max_num_batched_tokens: 8192
+
+  ovis2_5:
+    enabled: true
+    model_name: "AIDC-AI/Ovis2.5-2B"
+    family: "AIDC-AI/Ovis2.5"
+    prompt_format: "<|im_start|>user\n\n<image>\n{text}<|im_end|>\n<|im_start|>assistant\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  paligemma2:
+    enabled: true
+    model_name: "google/paligemma2-3b-mix-224"
+    family: "google/paligemma2"
+    prompt_format: "answer en {text}"
+    chat_template: "config/chat_templates/paligemma2.jinja"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  phi4_mm:
+    enabled: true
+    model_name: "microsoft/Phi-4-multimodal-instruct"
+    family: "microsoft/Phi-4-multimodal"
+    prompt_format: "<|user|><|image_1|>{text}<|end|><|assistant|>"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+      max_num_seqs: 1  # dynamic tiling produces variable image_attention_mask shapes; batching crashes vLLM
+
+  pixtral_hf:
+    enabled: true
+    model_name: "mistral-community/pixtral-12b"
+    family: "mistral-community/pixtral"
+    prompt_format: "<s>[INST]{text}\n[IMG][/INST]"
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen2_5_vl:
+    enabled: true
+    model_name: "Qwen/Qwen2.5-VL-3B-Instruct"
+    family: "Qwen/Qwen2.5-VL"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+    frameworks:
+      vllm:
+        enabled: true
+      llamacpp:
+        enabled: true
+        hf_model: "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF:F16"
+        stop_token_ids: [151643, 151645]  # <|im_end|>, <|endoftext|>
+      vllm_container:
+        enabled: true
+
+  qwen3_vl:
+    enabled: true
+    model_name: "Qwen/Qwen3-VL-4B-Instruct"
+    family: "Qwen/Qwen3-VL"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+    frameworks:
+      vllm:
+        enabled: true
+      llamacpp:
+        enabled: true
+        hf_model: "Qwen/Qwen3-VL-4B-Instruct-GGUF:F16"
+        stop_token_ids: [151643, 151645]  # <|im_end|>, <|endoftext|>
+      vllm_container:
+        enabled: true
+
+  qwen3_vl_moe:
+    enabled: true
+    model_name: "Qwen/Qwen3-VL-30B-A3B-Instruct"
+    family: "Qwen/Qwen3-VL-30B"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_0_8b:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-0.8B"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  qwen3_5_2b:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-2B"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  qwen3_5_4b:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-4B"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+
+  qwen3_5_9b:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-9B"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.7
+      trust_remote_code: true
+
+  qwen3_5_27b:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-27B"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_35b_a3b:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-35B-A3B"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_27b_gptq_int4:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-27B-GPTQ-Int4"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_35b_a3b_gptq_int4:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_27b_awq_4bit:
+    enabled: true
+    model_name: "cyankiwi/Qwen3.5-27B-AWQ-4bit"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_35b_a3b_awq_4bit:
+    enabled: true
+    model_name: "cyankiwi/Qwen3.5-35B-A3B-AWQ-4bit"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 8192
+
+  qwen3_5_122b_a10b_gptq_int4:
+    enabled: true
+    model_name: "Qwen/Qwen3.5-122B-A10B-GPTQ-Int4"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 4096
+
+  qwen3_5_122b_a10b_awq_int4:
+    enabled: true
+    model_name: "cyankiwi/Qwen3.5-122B-A10B-AWQ-4bit"
+    family: "Qwen/Qwen3.5"
+    prompt_format: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>{text}<|im_end|>\n<|im_start|>assistant\n"
+    chat_template_kwargs:
+      enable_thinking: false
+    engine_args:
+      gpu_memory_utilization: 0.9
+      trust_remote_code: true
+      max_model_len: 4096
+
+  smolvlm:
+    enabled: true  # requires pip install num2words
+    model_name: "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+    family: "HuggingFaceTB/SmolVLM2"
+    prompt_format: "<|im_start|>User:<image>{text}<end_of_utterance>\nAssistant:"
+    engine_args:
+      gpu_memory_utilization: 0.5
+      trust_remote_code: true
+      max_model_len: 4096

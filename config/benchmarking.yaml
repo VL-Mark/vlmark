@@ -1,0 +1,40 @@
+benchmarks:
+  latency:
+    description: "Measure latency"
+    num_warmup: 5
+    num_runs: 50
+    metrics:
+      - mean_latency
+      - median_latency
+      - p95_latency
+      - p99_latency
+      - std_latency
+
+  throughput:
+    description: "Measure throughput"
+    batch_sizes: [1, 2, 4, 8]
+    duration_seconds: 60
+    metrics:
+      - images_per_second
+      - tokens_per_second
+      - gpu_utilization
+
+  memory:
+    description: "Measure memory usage"
+    monitor_interval: 0.1
+    metrics:
+      - peak_memory_gb
+      - allocated_memory_gb
+      - reserved_memory_gb
+      - memory_efficiency
+
+  mmbench:
+    description: "MMBench benchmark"
+    max_new_tokens: 512
+    dataset_path: "/home/nvidia/vlm-bench/Data/Benchmarks/MMBench_DEV_EN_legacy.tsv"
+    circular_eval: true
+
+test_params:
+  max_new_tokens: 100
+  temperature: 0.0
+  do_sample: false
