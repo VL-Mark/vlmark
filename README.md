@@ -10,7 +10,7 @@ Tested on Jetson Thor (Blackwell, SM 110) with CUDA 13.0 at `/usr/local/cuda-13.
 ```bash
 pip install torch torchvision
 pip install uv
-pip install vllm  # see https://docs.vllm.ai/
+uv pip install vllm --torch-backend=auto  # see https://docs.vllm.ai/
 pip install click==8.3.1 pyyaml==6.0.3 rich==14.3.3 \
             requests==2.32.5 num2words==0.5.14
 pip install ninja triton qwen-vl-utils==0.0.14
